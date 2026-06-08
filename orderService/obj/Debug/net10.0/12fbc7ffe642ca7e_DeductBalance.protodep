@@ -1,0 +1,2 @@
+obj\Debug\net10.0\Protos/DeductBalance.cs \
+obj\Debug\net10.0\Protos/DeductBalanceGrpc.cs: Protos/DeductBalance.proto
