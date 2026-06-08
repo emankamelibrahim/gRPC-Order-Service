@@ -37,3 +37,7 @@ C:\Users\ita\Desktop\ITI\gRPC\orderService\obj\Debug\net10.0\refint\orderService
 C:\Users\ita\Desktop\ITI\gRPC\orderService\obj\Debug\net10.0\orderService.pdb
 C:\Users\ita\Desktop\ITI\gRPC\orderService\obj\Debug\net10.0\orderService.genruntimeconfig.cache
 C:\Users\ita\Desktop\ITI\gRPC\orderService\obj\Debug\net10.0\ref\orderService.dll
+C:\Users\ita\Desktop\ITI\gRPC\orderService\obj\Debug\net10.0\orderService.sourcelink.json
+C:\Users\ita\Desktop\ITI\gRPC\orderService\bin\Debug\net10.0\Grpc.AspNetCore.Server.dll
+C:\Users\ita\Desktop\ITI\gRPC\orderService\bin\Debug\net10.0\Grpc.AspNetCore.Server.ClientFactory.dll
+C:\Users\ita\Desktop\ITI\gRPC\orderService\bin\Debug\net10.0\Grpc.AspNetCore.Web.dll

@@ -1,0 +1,18 @@
+<div>
+  <h2>Place Order</h2>
+
+  <label>Order ID: <input type="number" [(ngModel)]="orderId" /></label><br/>
+  <label>Customer ID: <input type="number" [(ngModel)]="cusId" /></label><br/>
+
+  <h3>Items</h3>
+  <div *ngFor="let item of items; let i = index">
+    <label>Item ID: <input type="number" [(ngModel)]="item.itemId" /></label>
+    <label>Quantity: <input type="number" [(ngModel)]="item.quantity" /></label>
+    <button (click)="removeItem(i)">Remove</button>
+  </div>
+
+  <button (click)="addItem()">Add Item</button><br/><br/>
+  <button (click)="submitOrder()">Submit Order</button>
+
+  <p *ngIf="resultMsg">{{ resultMsg }}</p>
+</div>

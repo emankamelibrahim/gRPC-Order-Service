@@ -8,6 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Google.Protobuf" Version="3.35.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.80.0" />
+    <PackageReference Include="Grpc.AspNetCore.Web" Version="2.80.0" />
     <PackageReference Include="Grpc.Net.Client" Version="2.80.0" />
     <PackageReference Include="Grpc.Net.ClientFactory" Version="2.80.0" />
     <PackageReference Include="Grpc.Tools" Version="2.81.0">
@@ -17,9 +19,10 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Protobuf Include="Protos\DeductBalance.proto" GrpcServices="Client" />
-    <Protobuf Include="Protos\DeductStock.proto" GrpcServices="Client" />
-  </ItemGroup>
+	<ItemGroup>
+		<Protobuf Include="Protos\order.proto" GrpcServices="Server" />
+		<Protobuf Include="Protos\DeductBalance.proto" GrpcServices="Client" />
+		<Protobuf Include="Protos\DeductStock.proto" GrpcServices="Client" />
+	</ItemGroup>
 
 </Project>

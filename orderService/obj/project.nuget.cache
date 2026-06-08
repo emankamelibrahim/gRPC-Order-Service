@@ -1,10 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "DvHjSSw9tts=",
+  "dgSpecHash": "lAhijuad9Ug=",
   "success": true,
   "projectFilePath": "C:\\Users\\ita\\Desktop\\ITI\\gRPC\\orderService\\orderService.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ita\\.nuget\\packages\\google.protobuf\\3.35.0\\google.protobuf.3.35.0.nupkg.sha512",
+    "C:\\Users\\ita\\.nuget\\packages\\grpc.aspnetcore\\2.80.0\\grpc.aspnetcore.2.80.0.nupkg.sha512",
+    "C:\\Users\\ita\\.nuget\\packages\\grpc.aspnetcore.server\\2.80.0\\grpc.aspnetcore.server.2.80.0.nupkg.sha512",
+    "C:\\Users\\ita\\.nuget\\packages\\grpc.aspnetcore.server.clientfactory\\2.80.0\\grpc.aspnetcore.server.clientfactory.2.80.0.nupkg.sha512",
+    "C:\\Users\\ita\\.nuget\\packages\\grpc.aspnetcore.web\\2.80.0\\grpc.aspnetcore.web.2.80.0.nupkg.sha512",
     "C:\\Users\\ita\\.nuget\\packages\\grpc.core.api\\2.80.0\\grpc.core.api.2.80.0.nupkg.sha512",
     "C:\\Users\\ita\\.nuget\\packages\\grpc.net.client\\2.80.0\\grpc.net.client.2.80.0.nupkg.sha512",
     "C:\\Users\\ita\\.nuget\\packages\\grpc.net.clientfactory\\2.80.0\\grpc.net.clientfactory.2.80.0.nupkg.sha512",

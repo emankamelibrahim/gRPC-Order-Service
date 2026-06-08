@@ -1,5 +1,6 @@
 
 using InventoryService;
+using orderService.Services;
 using PaymentService;
 
 namespace orderService
@@ -16,6 +17,8 @@ namespace orderService
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
+            builder.Services.AddGrpc();
+
             builder.Services.AddGrpcClient<OrderDeduction.OrderDeductionClient>(o =>
             {
                 o.Address = new Uri("https://localhost:7020");
@@ -25,6 +28,17 @@ namespace orderService
             {
                 o.Address = new Uri("https://localhost:7069");
             });
+
+            builder.Services.AddScoped<OrderProcessingService>();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("GrpcCors", policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
             var app = builder.Build();
 
 
@@ -33,14 +47,12 @@ namespace orderService
             {
                 app.MapOpenApi();
             }
-
+            app.UseCors();
+            app.UseGrpcWeb();
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
-
+            app.MapGrpcService<OrderGrpcService>().EnableGrpcWeb().RequireCors("GrpcCors");
             app.Run();
         }
     }

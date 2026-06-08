@@ -1,18 +1,1 @@
-[
-  {
-    "ContainingType": "orderService.Controllers.OrderController",
-    "Method": "PlaceOrder",
-    "RelativePath": "api/Order",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "request",
-        "Type": "orderService.Models.OrderRequest",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  }
-]
+[]

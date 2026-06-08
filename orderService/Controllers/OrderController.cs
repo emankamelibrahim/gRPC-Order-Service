@@ -1,58 +1,24 @@
-﻿using InventoryService;
-using Microsoft.AspNetCore.Http.Features;
-using Microsoft.AspNetCore.Mvc;
-using orderService.Models;
-using PaymentService;
+﻿using Grpc.Core;
+using orderService.Services;
 
-namespace orderService.Controllers
+
+namespace orderService
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class OrderController : Controller
+    public class OrderGrpcService : OrderGrpc.OrderGrpcBase
     {
-        private readonly DeductBalance.DeductBalanceClient _balClient;
-        private readonly OrderDeduction.OrderDeductionClient _ordClient;
-        public OrderController(DeductBalance.DeductBalanceClient balClient, OrderDeduction.OrderDeductionClient ordClient)
+        private readonly OrderProcessingService _orderService;
+
+        public OrderGrpcService(OrderProcessingService orderService)
         {
-            _balClient = balClient;
-            _ordClient = ordClient;
+            _orderService = orderService;
         }
 
-        [HttpPost]
-        public async Task<IActionResult> PlaceOrder([FromBody] OrderRequest request)
+        public override async Task<PlaceOrderReply> PlaceOrder(PlaceOrderRequest request, ServerCallContext context)
         {
-            var inventoryRequest = new OrderDeductionInput();
-            foreach (var item in request.Items)
-            {
-                inventoryRequest.Item.Add(new ItemDetails { Id = item.ItemId, Qty = item.Quantity });
-            }
-            var Inventoryres = await _ordClient.recieveInventoryReqAsync(inventoryRequest);
-            if (!Inventoryres.Success) 
-            {
-                return BadRequest(Inventoryres.Msg);
+            var items = request.Items.Select(i => (i.ItemId, i.Quantity)).ToList();
+            var result = await _orderService.ProcessOrder(request.CusId, items);
 
-            }
-            else 
-            {
-                var balanceRequest = new BalanceDeductionInput();
-                balanceRequest.CustId = request.CusId;
-                balanceRequest.Total = Inventoryres.Total;
-
-                var Paymentres = await _balClient.recievePaymentReqAsync(balanceRequest);
-                if (!Paymentres.Success) 
-                {
-                    return BadRequest(Paymentres.Msg);
-
-                }
-                else
-                {
-                    return Ok(Paymentres.Msg);
-
-                }
-
-            }
-
+            return new PlaceOrderReply { Success = result.success, Msg = result.msg };
         }
-
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("orderService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe9d5f9e75590c4a02d59e61613f7ab1a6b9a843")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56b3910f282ae10af18d10977d74a8ee17c4b8e8")]
 [assembly: System.Reflection.AssemblyProductAttribute("orderService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("orderService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
