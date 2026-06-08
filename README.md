@@ -10,6 +10,7 @@
 ![Balance](screenshots/postmanBalanceFailure.png)
 
 # Angular as client
+
 **Success**
 ![Success](screenshots/webSuccess.png)
 
