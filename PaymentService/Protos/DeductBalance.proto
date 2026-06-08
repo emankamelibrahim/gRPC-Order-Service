@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+option csharp_namespace = "PaymentService";
+
+message BalanceDeductionInput{
+int32 custId=1;
+double total=2;
+}
+message BalanceDeductionOutput{
+bool success=1;
+string msg=2;
+}
+service DeductBalance{
+	rpc recievePaymentReq(BalanceDeductionInput) returns (BalanceDeductionOutput);
+}

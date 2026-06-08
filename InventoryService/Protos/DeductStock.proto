@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option csharp_namespace = "InventoryService";
+
+message ItemDetails{
+	int32 id=1;
+	int32 qty=2;
+}
+message OrderDeductionInput{
+	repeated ItemDetails item=1;
+}
+
+message OrderDeductionOutput{
+    bool success=1;
+    string msg=2;
+    double total=3;
+}
+service OrderDeduction{
+	rpc recieveInventoryReq(OrderDeductionInput) returns (OrderDeductionOutput);
+}
+
